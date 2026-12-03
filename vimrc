@@ -25,7 +25,7 @@ endif
 let s:is_win = has('win32') || has('win64')
 let s:is_win_con = s:is_win && !has('gui_running') && &term ==# 'win32'
 let s:is_win_vtp = s:is_win_con && (has('vcon') || !empty($WT_SESSION))
-let s:is_raw_tty = !s:is_win && !s:is_gui_pty && ($RAW_TTY ==# '1' || $LC_RAW_TTY ==# '1' || $UNIVERSAL_RAW_TTY ==# '1' || $FORCE_RAW_TTY ==# '1' || $TERM ==# 'linux' || $TERM ==# 'cons25' || $TERM =~# '^vt[0-9]' || (empty($SSH_CONNECTION) && empty($SSH_TTY) && !empty($TERM) && $TERM !~? 'xterm-256color\|alacritty\|kitty\|foot\|wezterm\|ghostty'))
+let s:is_raw_tty = !s:is_win && !s:is_gui_pty && ($RAW_TTY ==# '1' || $LC_RAW_TTY ==# '1' || $UNIVERSAL_RAW_TTY ==# '1' || $FORCE_RAW_TTY ==# '1' || $TERM ==# 'linux' || $TERM ==# 'cons25' || $TERM ==# 'vt220' || $TERM =~# '^wsvt25' || $TERM =~# '^vt[0-9]' || (empty($SSH_CONNECTION) && empty($SSH_TTY) && !empty($TERM) && $TERM !~? 'xterm-256color\|alacritty\|kitty\|foot\|wezterm\|ghostty'))
 if s:is_raw_tty
     let $RAW_TTY = '1'
     let $LC_RAW_TTY = '1'

@@ -45,7 +45,7 @@ Este repositório contém a configuração oficial do **Vim** de Gabriel Frigo, 
 
 Clona o repositório diretamente no destino canônico com controle de versão Git ativo, permitindo atualizações automáticas contínuas via `uped` ou `git pull`.
 
-#### 🐧 Unix (Linux, FreeBSD, macOS)
+#### 🐧 Unix (Linux, FreeBSD, OpenBSD, NetBSD, macOS)
 
 ```sh
 git clone "https://github.com/GabrielFrigo4/vim.git" "${HOME}/.vim"
@@ -80,7 +80,7 @@ New-Item -ItemType Junction -Path "$HOME\.vim" -Target "$HOME\vimfiles"
 > [!TIP]
 > **Filosofia Zero-Bloat:** Ideal para servidores, contêineres ou computadores de terceiros onde o controle de versão Git e artefatos de desenvolvimento não são necessários. Clona a árvore rasa (`--depth=1`) e remove metadados (`.git*`, `.agents`, `*.md`), deixando apenas a configuração estritamente executável.
 
-#### 🐧 Unix (Linux, FreeBSD, macOS & MSYS2)
+#### 🐧 Unix (Linux, FreeBSD, OpenBSD, NetBSD, macOS & MSYS2)
 
 ```sh
 git clone --depth=1 "https://github.com/GabrielFrigo4/vim.git" "${HOME}/.vim" && \
