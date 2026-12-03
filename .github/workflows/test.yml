@@ -23,8 +23,8 @@ jobs:
 
             - name: Install Vim
               run: |
-                  sudo apt-get update
-                  sudo apt-get install -y vim-nox
+                  sudo apt update
+                  sudo apt install -y vim-nox
 
             - name: Test Headless Startup
               run: vim -u vimrc -es -c "quit"
