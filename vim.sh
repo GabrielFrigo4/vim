@@ -25,8 +25,8 @@ _vim_help() {
 		  vim.sh [comando]
 
 		Comandos:
-		  test      Valida inicializacao limpa do Vim em modo headless
-		  doctor    Verifica presenca do binario vim e ambiente
+		  test      Valida inicialização limpa do Vim em modo headless
+		  doctor    Verifica presença do binário vim e ambiente
 		  help      Exibe esta mensagem de ajuda
 	EOF
 }

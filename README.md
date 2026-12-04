@@ -30,7 +30,7 @@ Este repositório contém a configuração oficial do **Vim** de Gabriel Frigo, 
 | :--------------------------------------- | :---------------------------------------------------------------- |
 | [`TODO.md`](TODO.md)                     | Roadmap estratégico, matriz de status e backlog de evolução       |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md)     | Guia de contribuição, configuração de ganchos Git e quality gates |
-| [`vim.sh`](vim.sh)                       | Interface unificada de componente (CLI para test, doctor, update) |
+| [`vim.sh`](vim.sh)                       | Interface unificada de componente (CLI para test, doctor, help)   |
 | [`vimrc`](vimrc)                         | Configuração principal do Vim com opções, plugins e atalhos       |
 | [`autoload/plug.vim`](autoload/plug.vim) | Gerenciador de plugins Vim-Plug embutido                          |
 | [`AGENTS.md`](AGENTS.md)                 | Briefing arquitetural para agentes de inteligência artificial     |
