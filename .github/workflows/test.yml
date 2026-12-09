@@ -43,7 +43,7 @@ jobs:
                   cache-after-prepare: true
                   envs: "CI GITHUB_ACTIONS"
                   prepare: |
-                      pkg install -r FreeBSD-ports -y vim-tiny || pkg install -r FreeBSD-ports -y vim
+                      pkg install -r FreeBSD-ports -y vim
                   run: |
                       vim -u vimrc -es -c "quit"
 
@@ -61,7 +61,7 @@ jobs:
                   cache-after-prepare: true
                   envs: "CI GITHUB_ACTIONS"
                   prepare: |
-                      pkg_add -I vim--no_x11
+                      pkg_add -I vim
                   run: |
                       vim -u vimrc -es -c "quit"
 
