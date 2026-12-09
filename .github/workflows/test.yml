@@ -61,7 +61,7 @@ jobs:
                   cache-after-prepare: true
                   envs: "CI GITHUB_ACTIONS"
                   prepare: |
-                      pkg_add -I vim
+                      pkg_add -I vim--
                   run: |
                       vim -u vimrc -es -c "quit"
 
