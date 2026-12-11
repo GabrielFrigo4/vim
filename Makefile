@@ -10,41 +10,39 @@ MAKEFLAGS += --no-print-directory -s
 .PHONY: actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel help hooks test headless format prettier ci
 
 ACTIONS_REPOS = .
+UI            = sh .scripts/ui.sh
 
 ### ================================
 ### HELP & DOCUMENTATION
 ### ================================
 help:
-	_e=$$'\e'; \
-	cmd() { printf "    $${_e}[36mmake %-22s$${_e}[0m %s\n" "$$1" "$$2"; }; \
-	sec() { printf "\n  $${_e}[1;33m%s$${_e}[0m\n" "$$1"; }; \
-	printf "\n  $${_e}[1;37mVim — Configuração Clássica Resiliente UNIX & Vimscript$${_e}[0m\n"; \
-	printf "  ============================================================\n"; \
-	sec "Setup & Ganchos:"; \
-	cmd "hooks"          "Configura e aplica permissões canônicas em .githooks"; \
-	sec "Qualidade & Validação:"; \
-	cmd "test"           "Valida inicialização em modo silencioso/headless"; \
-	cmd "headless"       "Executa boot limpo headless do Vim"; \
-	cmd "format"         "Formata documentações Markdown com Prettier"; \
-	cmd "prettier"       "Formata documentações Markdown com Prettier"; \
-	cmd "ci"             "Executa suíte de validação local do Vim"; \
-	cmd "actions"          "Resumo enxuto dos últimos runs de CI/CD (via gh)"; \
-	cmd "actions-audit"    "Auditoria estruturada de CI/CD (jobs, falhas e sinais) (via gh)"; \
-	cmd "actions-logs"     "Exibe logs de falha dos últimos runs (via gh)"; \
-	cmd "actions-logs-all" "Exibe log completo de todos os últimos runs (via gh)"; \
-	cmd "actions-rerun"    "Re-executa apenas jobs falhos/cancelados (via gh)"; \
-	cmd "actions-cancel"   "Cancela todos os runs ativos/travados (via gh)"; \
-	echo ""
+	. ./.scripts/ui.sh; \
+	_ui_help_header "Vim — Configuração Clássica Resiliente UNIX & Vimscript"; \
+	_ui_help_sec "Setup & Ganchos:"; \
+	_ui_help_cmd "hooks"            "Configura e aplica permissões canônicas em .githooks"; \
+	_ui_help_sec "Qualidade & Validação:"; \
+	_ui_help_cmd "test"             "Valida inicialização em modo silencioso/headless"; \
+	_ui_help_cmd "headless"         "Executa boot limpo headless do Vim"; \
+	_ui_help_cmd "format"           "Formata documentações Markdown com Prettier"; \
+	_ui_help_cmd "prettier"         "Formata documentações Markdown com Prettier"; \
+	_ui_help_cmd "ci"               "Executa suíte de validação local do Vim"; \
+	_ui_help_sec "CI/CD & GitHub Actions:"; \
+	_ui_help_cmd "actions"          "Resumo enxuto dos últimos runs de CI/CD (via gh)"; \
+	_ui_help_cmd "actions-audit"    "Auditoria estruturada de CI/CD (jobs, falhas e sinais)"; \
+	_ui_help_cmd "actions-logs"     "Exibe logs de falha dos últimos runs (via gh)"; \
+	_ui_help_cmd "actions-logs-all" "Exibe log completo de todos os últimos runs (via gh)"; \
+	_ui_help_cmd "actions-rerun"    "Re-executa apenas jobs falhos/cancelados"; \
+	_ui_help_cmd "actions-cancel"   "Cancela todos os runs ativos/travados"; \
+	printf '\n'
 
 ### ================================
 ### GIT HOOKS & PERMISSIONS
 ### ================================
 hooks:
-	echo "🪝 Configurando ganchos Git (.githooks)..."
+	$(UI) step "Configurando ganchos Git (.githooks)..."
 	chmod 0755 .githooks/pre-commit .githooks/commit-msg 2> "/dev/null" || true
 	git config core.hooksPath .githooks 2> "/dev/null" || true
-	echo "  ✅ Vim: core.hooksPath -> .githooks"
-
+	$(UI) ok "Vim: core.hooksPath -> .githooks"
 
 ### ================================
 ### TESTING & VALIDATION
@@ -52,17 +50,18 @@ hooks:
 test: headless
 
 headless:
-	echo "🧪 Validando inicialização headless do Vim..."
+	$(UI) step "Validando inicialização headless do Vim..."
 	if command -v vim > "/dev/null" 2>&1; then \
-		vim -u vimrc -es -c "quit" > "/dev/null" 2>&1 && echo "  ✅ Vim: headless OK"; \
+		vim -u vimrc -es -c "quit" > "/dev/null" 2>&1 && $(UI) ok "Vim: headless OK"; \
 	else \
-		echo "ℹ️  vim não encontrado no PATH; ignorando teste headless."; \
+		$(UI) info "vim não encontrado no PATH; ignorando teste headless."; \
 	fi
 
 format: prettier
-	echo "✅ Formatação concluída!"
+	$(UI) ok "Formatação concluída"
 
 prettier:
+	$(UI) step "Formatando documentações e configurações com Prettier..."
 	if command -v prettier > "/dev/null" 2>&1; then \
 		find . -type f \( -name "*.md" -o -name "*.json" -o -name "*.jsonc" -o -name "*.yml" -o -name "*.yaml" -o -name "*.html" -o -name "*.css" \) \
 			-not -path "*/OSS/*" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
@@ -75,10 +74,12 @@ prettier:
 			-not -path "*/var/*" -not -path "*/tmp/*" -not -path "*/build/*" -not -path "*/dist/*" \
 			-not -path "*/target/*" -not -path "*/.cache/*" \
 			-exec npx --yes prettier --write {} + 2> "/dev/null" || true; \
+	else \
+		$(UI) warn "Prettier não encontrado no PATH."; \
 	fi
 
 ci: test
-	echo "🚀 Vim 100% pronto para produção!"
+	$(UI) ok "Vim 100% pronto para produção"
 
 ### ================================
 ### GITHUB ACTIONS CLI
