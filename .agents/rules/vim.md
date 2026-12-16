@@ -1,16 +1,18 @@
-# 📜 Vim Engineering Principles & Guidelines
-
-> Regras de engenharia e diretrizes de desenvolvimento para a configuração do Vim.
-
+---
+description: Regras de engenharia, portabilidade Vimscript, paridade raw TTY e validação headless para o Vim.
+globs: "**/*"
+always_on: true
 ---
 
-## 🏛️ Invariantes de Vimscript
+# Vim — Regras de Engenharia
 
-1. **Portabilidade Máxima:** Configurações devem funcionar em qualquer versão moderna do Vim (8.0+) em Linux, FreeBSD, OpenBSD, NetBSD, macOS e Windows.
-2. **Defensividade contra Falha de Plugins:** Comandos e atalhos atrelados a plugins (`NERDTreeToggle`, `Files`, `Rg`) devem degradar silenciosamente caso o plugin não esteja carregado.
-3. **Arquitetura de Comentários em 3 Camadas:**
-    - Topo: Header Banner com 64 `-` (`" --------------------------------...`).
-    - Seções: Delimitador com 32 `=` (`" ================================`).
-    - Subseções: Delimitador com 32 `-` (`" --------------------------------`).
-    - Sem comentários de ruído inline.
-4. **Respeito à Soberania do Usuário:** Não sobrescrever atalhos padrão essenciais do Vim sem justificativa ergonômica explícita.
+Diretrizes de desenvolvimento para a configuração clássica do Vim (`${HOME}/.vim`).
+
+## Invariantes de Vimscript
+
+1. **Portabilidade:** a configuração deve funcionar em versões modernas do Vim em Linux, FreeBSD, OpenBSD, NetBSD, illumos, macOS e Windows.
+2. **Defensividade de plugins:** comandos e atalhos ligados a plugins (`NERDTreeToggle`, `Files`, `Rg`) devem degradar silenciosamente quando o plugin estiver ausente.
+3. **Paridade raw TTY (16 cores):** preserve `t_ve`, `t_vi` e `t_VS` sanitizados (sem `\e[?0c`) e paleta restrita de 16 cores no Linux VT.
+4. **Comentários em 3 camadas:** topo com 64 `-` (`" ----...`), seções com 32 `=` (`" ====...`) e subseções com 32 `-` (`" ----...`). Não inclua comentários de ruído inline.
+5. **Atalhos padrão:** não sobrescreva atalhos essenciais do Vim sem justificativa ergonômica explícita.
+6. **Validação:** antes de concluir, execute `make test`, `./vim.sh test` (ou `vim -u vimrc -es -c "quit"`) e `git diff --check`.
