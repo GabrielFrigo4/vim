@@ -1,5 +1,5 @@
 # ----------------------------------------------------------------
-# Git Ignore: Vim Editor Configuration
+# Git Ignore: Sovereign Project Template
 # ----------------------------------------------------------------
 
 # ================================================================
@@ -101,17 +101,3 @@ vgcore.*
 *.asc
 id_rsa*
 id_ed25519*
-
-# ================================================================
-# PROJECT & STACK SPECIFIC ARTIFACTS
-# ================================================================
-!autoload/plug.vim.old
-/plugged/
-/.netrwhist
-/viminfo
-/undo/
-/swap/
-/backup/
-/view/
-*.kate-swp
-.DS_Store?
