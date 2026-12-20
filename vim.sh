@@ -25,6 +25,7 @@ _vim_help() {
 		  vim.sh [comando]
 
 		Comandos:
+		  update    Atualiza o repositório do Vim via git
 		  test      Valida inicialização limpa do Vim em modo headless
 		  doctor    Verifica presença do binário vim e ambiente
 		  help      Exibe esta mensagem de ajuda
@@ -50,8 +51,15 @@ _vim_doctor() {
 	fi
 }
 
+
+_vim_update() {
+	echo "🔄 [Vim] Atualizando repositório Vim..."
+	git -C "${_VIM_ROOT}" pull --ff-only 2> "/dev/null" || git -C "${_VIM_ROOT}" pull || true
+}
+
 _cmd="${1:-help}"
 case "${_cmd}" in
+	update)        _vim_update ;;
 	test|headless) _vim_test ;;
 	doctor)        _vim_doctor ;;
 	help|-h|--help) _vim_help ;;
