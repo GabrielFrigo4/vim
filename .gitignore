@@ -101,3 +101,19 @@ vgcore.*
 *.asc
 id_rsa*
 id_ed25519*
+
+# template:sync:local:start vim
+# ================================================================
+# PROJECT & STACK SPECIFIC ARTIFACTS
+# ================================================================
+!autoload/plug.vim.old
+/plugged/
+/.netrwhist
+/viminfo
+/undo/
+/swap/
+/backup/
+/view/
+*.kate-swp
+.DS_Store?
+# template:sync:local:end vim
